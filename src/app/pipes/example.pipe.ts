@@ -1,10 +1,10 @@
-import { Pipe } from "@angular/core";
+import { Pipe, type PipeTransform } from '@angular/core';
 
 @Pipe({
-    name: "example"
+  name: 'example',
 })
-export class ExamplePipe {
-    transform(): string {
-        return 'Exampled'
-    }
+export class ExamplePipe implements PipeTransform {
+  transform(): string {
+    return 'Exampled';
+  }
 }

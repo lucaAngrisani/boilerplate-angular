@@ -2,7 +2,7 @@
 applyTo: "src/app/components/**,src/app/pages/**,src/app/shared/**"
 ---
 
-# Angular v21 – Signal Forms Guidelines
+# Angular v22 – Signal Forms Guidelines
 
 ## What Are Signal Forms?
 

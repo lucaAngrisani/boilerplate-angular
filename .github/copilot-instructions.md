@@ -1,10 +1,10 @@
 # GitHub Copilot – Global Instructions
 
-This is an **Angular v21** application. Always follow the conventions and best practices listed below and in the contextual instruction files.
+This is an **Angular v22** application. Always follow the conventions and best practices listed below and in the contextual instruction files.
 
 ## Stack
 
-- **Angular** 21 (standalone components, signals, new control flow)
+- **Angular** 22 (standalone components, signals, new control flow)
 - **NgRx SignalStore** (`@ngrx/signals`) for state management
 - **ngx-translate** for i18n
 - **Angular Service Worker** (PWA)
@@ -23,6 +23,7 @@ This is an **Angular v21** application. Always follow the conventions and best p
 8. Write **functional** route guards and resolvers.
 9. Keep files small and single-responsibility.
 10. Always type everything – avoid `any`.
+11. In Angular 22+, leave `changeDetection` unset to use the default `OnPush` strategy; use `Eager` only when explicitly needed and documented.
 
 ## Project Layout
 

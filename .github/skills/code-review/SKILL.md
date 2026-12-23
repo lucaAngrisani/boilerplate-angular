@@ -1,11 +1,11 @@
 ---
 name: code-review
-description: 'Esegui una code review approfondita del codice selezionato o del file aperto, focalizzandoti su Angular v21, Signals e best practice di performance.'
+description: 'Esegui una code review approfondita del codice selezionato o del file aperto, focalizzandoti su Angular v22, Signals e best practice di performance.'
 argument-hint: 'Ambito della review (es: "logica", "accessibilità", "performance")'
 user-invocable: true
 ---
 
-Esegui una code review approfondita del codice Angular v21 fornito.
+Esegui una code review approfondita del codice Angular v22 fornito.
 
 ## Outcome
 Produrre una review azionabile con finding ordinati per severita, fix concreti e valutazione finale.
@@ -71,7 +71,7 @@ Produrre una review azionabile con finding ordinati per severita, fix concreti e
 - [ ] L'HTML è semantico con attributi `aria-*`?
 
 ### Performance
-- [ ] L'app è zoneless e lo stato è gestito tramite signal? (se sì, `ChangeDetectionStrategy.OnPush` non è necessario e va omesso)
+- [ ] Su Angular v22+, i componenti omettono `changeDetection` per usare il default `OnPush`? `Eager` è presente solo se motivato e documentato?
 - [ ] Nessuna funzione pura chiamata direttamente nel template (usare pipe o computed)?
 
 ### Tipizzazione

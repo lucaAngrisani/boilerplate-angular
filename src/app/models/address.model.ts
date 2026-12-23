@@ -6,8 +6,8 @@ export class Address {
 
   constructor(data?: Partial<Address>) {
     this.street = data?.street ?? '';
-    this.city   = data?.city   ?? '';
-    this.state  = data?.state  ?? '';
-    this.zip    = data?.zip    ?? '';
+    this.city = data?.city ?? '';
+    this.state = data?.state ?? '';
+    this.zip = data?.zip ?? '';
   }
 }

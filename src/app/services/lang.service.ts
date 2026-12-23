@@ -6,6 +6,6 @@ import { TranslateService } from '@ngx-translate/core';
 export class LangService {
   private readonly translateSvc = inject(TranslateService);
   use(lang: LANG) {
-    this.translateSvc.use(lang);
+    return this.translateSvc.use(lang);
   }
 }

@@ -2,7 +2,7 @@
 applyTo: "src/app/stores/**"
 ---
 
-# Angular v21 – NgRx SignalStore Guidelines
+# Angular v22 – NgRx SignalStore Guidelines
 
 ## Basic Store
 

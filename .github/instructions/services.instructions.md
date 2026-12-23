@@ -2,7 +2,7 @@
 applyTo: "src/app/services/**"
 ---
 
-# Angular v21 – Service Guidelines
+# Angular v22 – Service Guidelines
 
 ## Philosophy
 
@@ -170,4 +170,3 @@ Register in `app.config.ts`:
 ```ts
 provideHttpClient(withInterceptors([authInterceptor]))
 ```
-

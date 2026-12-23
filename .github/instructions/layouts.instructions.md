@@ -2,7 +2,7 @@
 applyTo: "src/app/layouts/**"
 ---
 
-# Angular v21 – Layout Guidelines
+# Angular v22 – Layout Guidelines
 
 ## What Is a Layout?
 
@@ -40,7 +40,7 @@ src/app/layouts/
 
 ```ts
 // src/app/layouts/auth-layout/auth-layout.component.ts
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { NavbarComponent } from '../../components/navbar/navbar.component';
 import { FooterComponent } from '../../components/footer/footer.component';
@@ -51,7 +51,6 @@ import { FooterComponent } from '../../components/footer/footer.component';
   imports: [RouterOutlet, NavbarComponent, FooterComponent],
   templateUrl: './auth-layout.component.html',
   styleUrl: './auth-layout.component.scss',
-  // ChangeDetectionStrategy.OnPush is NOT needed in a zoneless app.
 })
 export default class AuthLayoutComponent {}
 ```
@@ -86,5 +85,5 @@ The layout is the `loadComponent` of a parent route. Child pages go in `children
 - **No store injection** – inject stores in page components, not in layouts.
 - **Guards belong on the layout route**, not on individual children.
 - **`<router-outlet>` is mandatory** – without it child pages cannot render.
-- **Do not use `ChangeDetectionStrategy.OnPush`** – the app is zoneless, signal reads in the template drive change detection automatically.
+- **Leave `changeDetection` unspecified** – Angular v22 defaults to `OnPush`; use `Eager` only when deliberately required and documented.
 - Layouts are not lazy-loaded individually; they are already lazy because the parent route itself uses `loadComponent`.

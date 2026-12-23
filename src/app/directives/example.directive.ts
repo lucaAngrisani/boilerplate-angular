@@ -1,8 +1,6 @@
-import { Directive } from "@angular/core";
+import { Directive } from '@angular/core';
 
 @Directive({
-    selector: "exampleDirective"
+  selector: '[appExample]',
 })
-export class ExampleDirective {
-
-}
+export class ExampleDirective {}

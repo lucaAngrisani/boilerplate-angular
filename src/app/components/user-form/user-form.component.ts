@@ -2,7 +2,6 @@ import { JsonPipe } from '@angular/common';
 import { Component, signal } from '@angular/core';
 import {
   form,
-  Field,
   required,
   email,
   debounce,
@@ -14,16 +13,17 @@ import {
 import { User } from '../../models/user.model';
 import { Address } from '../../models/address.model';
 
+type UserFormValue = Pick<User, 'firstName' | 'lastName' | 'email'> & {
+  address: Address;
+};
+
 @Component({
   selector: 'app-user-form',
   templateUrl: './user-form.component.html',
   imports: [FormField, JsonPipe],
 })
 export class UserFormComponent {
-  protected userListModel = signal<Partial<User>[]>([]);
-  protected usersModel = signal<{ users: Partial<User>[] }>({
-    users: this.userListModel(),
-  });
+  protected usersModel = signal<{ users: UserFormValue[] }>({ users: [] });
   protected userFormList = form(this.usersModel, (schemaPath) => {
     applyEach(schemaPath.users, ItemSchema);
   });
@@ -43,7 +43,7 @@ export class UserFormComponent {
       }),
     };
 
-    this.userListModel.set([user]);
+    this.usersModel.set({ users: [user] });
   }
 
   protected submit(): void {
@@ -54,9 +54,7 @@ export class UserFormComponent {
     }
   }
 
-  protected updateFormValue(
-    userForm: FieldTree<Partial<User>, string | number>
-  ): void {
+  protected updateFormValue(userForm: FieldTree<UserFormValue, string | number>): void {
     userForm().value.update((u) => ({
       ...u,
       firstName: 'Jane',
@@ -90,7 +88,7 @@ export class UserFormComponent {
   }
 }
 
-function ItemSchema(item: SchemaPathTree<Partial<User>>) {
+function ItemSchema(item: SchemaPathTree<UserFormValue>) {
   debounce(item.email, 500);
   email(item.email);
   required(item.email);

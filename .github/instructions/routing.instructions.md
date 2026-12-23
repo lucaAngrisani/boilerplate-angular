@@ -2,7 +2,7 @@
 applyTo: "src/app/router/**,src/app/guards/**,src/app/layouts/**"
 ---
 
-# Angular v21 – Routing Guidelines
+# Angular v22 – Routing Guidelines
 
 ## Route Structure: Layouts as Parent Routes
 
@@ -51,7 +51,7 @@ A layout is a standalone component that:
 
 ```ts
 // src/app/layouts/auth-layout/auth-layout.component.ts
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
 @Component({
@@ -59,7 +59,6 @@ import { RouterOutlet } from '@angular/router';
   standalone: true,
   imports: [RouterOutlet],
   templateUrl: './auth-layout.component.html',
-  // ChangeDetectionStrategy.OnPush is NOT needed in a zoneless app.
 })
 export default class AuthLayoutComponent {}
 ```

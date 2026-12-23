@@ -1,6 +1,4 @@
 /**
  * LIST OF URL WITH NO LOADING NEEDED
  */
-export const exceptionUrlLoading: string[] = [
-
-]
+export const exceptionUrlLoading: string[] = [];

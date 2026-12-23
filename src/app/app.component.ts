@@ -14,15 +14,11 @@ export class AppComponent {
   protected readonly store = inject(ApplicationStore);
 
   protected switchLang() {
-    this.store.setLang(
-      this.store.langSelected() === LANG.EN ? LANG.IT : LANG.EN
-    );
+    this.store.setLang(this.store.langSelected() === LANG.EN ? LANG.IT : LANG.EN);
   }
 
   protected switchTheme() {
-    this.store.setTheme(
-      this.store.themeSelected() === THEME.DARK ? THEME.LIGHT : THEME.DARK
-    );
+    this.store.setTheme(this.store.themeSelected() === THEME.DARK ? THEME.LIGHT : THEME.DARK);
   }
 
   protected resetState() {

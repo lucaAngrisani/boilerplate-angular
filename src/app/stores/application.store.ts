@@ -1,10 +1,4 @@
-import {
-  signalStore,
-  withState,
-  withMethods,
-  withComputed,
-  patchState,
-} from '@ngrx/signals';
+import { signalStore, withState, withMethods, withComputed, patchState } from '@ngrx/signals';
 import { SessionState } from './models/session.model';
 import { THEME } from '../enums/theme.enum';
 import { LANG } from '../enums/lang.enum';
@@ -16,6 +10,18 @@ const DEFAULT_STATE: SessionState = {
   prefs: { theme: THEME.LIGHT, lang: LANG.EN },
   loading: false,
 };
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null;
+}
+
+function parseTheme(value: unknown): THEME {
+  return value === THEME.DARK || value === THEME.LIGHT ? value : DEFAULT_STATE.prefs.theme;
+}
+
+function parseLang(value: unknown): LANG {
+  return value === LANG.EN || value === LANG.IT ? value : DEFAULT_STATE.prefs.lang;
+}
 
 export const ApplicationStore = signalStore(
   { providedIn: 'root' },
@@ -71,9 +77,13 @@ export const ApplicationStore = signalStore(
       const raw = localStorage.getItem(KEY);
       if (!raw) return;
       try {
-        const parsed = JSON.parse(raw) as Partial<SessionState>;
+        const parsed: unknown = JSON.parse(raw);
+        const storedPrefs = isRecord(parsed) && isRecord(parsed['prefs']) ? parsed['prefs'] : {};
         patchState(store, {
-          prefs: { ...DEFAULT_STATE.prefs, ...(parsed.prefs ?? {}) },
+          prefs: {
+            theme: parseTheme(storedPrefs['theme']),
+            lang: parseLang(storedPrefs['lang']),
+          },
         });
       } catch (e) {
         console.warn('[ApplicationStore] hydrate parse error', e);
@@ -81,5 +91,5 @@ export const ApplicationStore = signalStore(
     }
 
     return { setTheme, setLang, setLoading, setPrefs, resetPrefs, hydrate };
-  })
+  }),
 );

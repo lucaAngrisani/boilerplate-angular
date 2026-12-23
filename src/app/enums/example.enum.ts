@@ -1,5 +1,5 @@
 export enum ExampleEnum {
-    value1,
-    value2,
-    value3,
+  value1,
+  value2,
+  value3,
 }

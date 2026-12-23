@@ -2,20 +2,21 @@
 applyTo: "**/*.spec.ts"
 ---
 
-# Angular v21 – Testing Guidelines
+# Angular v22 – Testing Guidelines
 
 ## Stack
 
-- **Vitest** with `jsdom` environment
+- **Vitest** through Angular's `@angular/build:unit-test` builder with `jsdom`
 - `TestBed` for component and service integration tests
 - `vi.fn()` / `vi.spyOn()` for mocking
-- Prefer `fakeAsync` / `tick` for async operations
+- Prefer `async` / `await` and observable utilities for asynchronous operations; this zoneless app does not use Zone.js-based `fakeAsync` by default.
 
 Vitest globals (`describe`, `it`, `expect`, `beforeEach`, `afterEach`, `vi`) are available without imports thanks to `globals: true` in `vitest.config.ts`.
 
 ## Setup
 
 ```
+tsconfig.spec.json        ← Vitest global types
 vitest.config.ts          ← vitest configuration
 src/test-setup.ts         ← imports @angular/compiler (required for TestBed)
 ```
@@ -24,7 +25,7 @@ Run tests:
 
 ```bash
 npm test          # vitest (watch mode)
-npm test -- --run # single run, no watch
+npm test -- --watch=false # single run, no watch
 ```
 
 ## Component Test Scaffold
@@ -87,7 +88,7 @@ describe('ExampleService', () => {
 ## Signal Store Test Scaffold
 
 ```ts
-import { TestBed, fakeAsync, tick } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 import { ExampleStore } from './example.store';
 import { ExampleService } from '../services/example.service';
@@ -110,13 +111,12 @@ describe('ExampleStore', () => {
     store = TestBed.inject(ExampleStore);
   });
 
-  it('should load items', fakeAsync(() => {
+  it('should load items', () => {
     const items = [{ id: 1, name: 'Test' }];
     mockService.getAll.mockReturnValue(of(items));
     store.load();
-    tick();
     expect(store.entities()).toEqual(items);
-  }));
+  });
 });
 ```
 
@@ -148,6 +148,5 @@ expect(spy.getAll).toHaveBeenCalledWith(expectedArg);
 - Prefer `fixture.debugElement.query(By.css(...))` over `document.querySelector`.
 - Test **behaviour** and **outputs**, not implementation details.
 - Always call `fixture.detectChanges()` after mutating inputs or signals.
-- Use `fakeAsync` + `tick` instead of `done` callbacks.
+- Prefer `async` / `await` or observable utilities for asynchronous tests; avoid `fakeAsync` / `tick` unless Zone.js testing is explicitly configured.
 - Reset mocks in `afterEach` if they are module-level: `vi.clearAllMocks()`.
-

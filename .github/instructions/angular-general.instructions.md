@@ -2,7 +2,7 @@
 applyTo: "**/*.ts"
 ---
 
-# Angular v21 – General Best Practices
+# Angular v22 – General Best Practices
 
 ## Standalone Components
 
@@ -16,6 +16,8 @@ Every component, directive and pipe must be standalone (standalone: true is defa
 })
 export class ExampleComponent {}
 ```
+
+Keep TypeScript's strict compiler checks enabled. Fix type errors at their source rather than weakening strict options or hiding them with casts.
 
 ## Dependency Injection
 

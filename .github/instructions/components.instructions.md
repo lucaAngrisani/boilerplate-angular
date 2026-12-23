@@ -2,7 +2,7 @@
 applyTo: "src/app/components/**,src/app/pages/**,src/app/shared/**"
 ---
 
-# Angular v21 – Component Guidelines
+# Angular v22 – Component Guidelines
 
 ## File Structure
 
@@ -48,9 +48,9 @@ Lazy-load heavy sections with `@defer`:
 
 ## Change Detection
 
-This app is **zoneless** (`provideExperimentalZonelessChangeDetection()` in `app.config.ts`). In a zoneless app, Angular's change detection is triggered automatically by signal reads in the template — `ChangeDetectionStrategy.OnPush` is therefore **not required and should be omitted**.
+This app is **zoneless** (`provideZonelessChangeDetection()` in `app.config.ts`). Angular v22 uses `ChangeDetectionStrategy.OnPush` by default, so leave `changeDetection` unspecified in components.
 
-> Only add `ChangeDetectionStrategy.OnPush` if the project is still running with Zone.js and you need to opt in to finer-grained change detection manually.
+Signal updates read by a template and other supported notifications schedule the necessary checks. Do not add `ChangeDetectionStrategy.Eager` just to preserve the pre-v22 default; use it only for a deliberate, documented need.
 
 ## Page Components
 
